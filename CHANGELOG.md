@@ -4,6 +4,12 @@
 
 - The [Axiom mowing brush](tools/axiom/README.md) can now mow a checkerboard with the grass leaning in four directions. Choose the square size and starting corner, or switch off **Four directions** for a two-direction pattern. Load the updated script in Axiom to use it with your existing Botanikos installation.
 
+# ERYDON Botanikos 1.0.16
+
+## Fixed
+
+- The Minecraft 1.20.1 build includes Indium for Sodium 0.5.13 so lawns, hedges and connected planting render as intended. If no Fabric renderer is available, the Collection shows one message explaining how to restore the missing detail.
+
 # ERYDON Botanikos 1.0.15
 
 ## Added

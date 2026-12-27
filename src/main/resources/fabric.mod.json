@@ -21,7 +21,10 @@
   ],
   "entrypoints": {
     "main": ["com.oliver.botanikos.Botanikos"],
-    "client": ["com.oliver.botanikos.BotanikosClient"],
+    "client": [
+      "com.oliver.botanikos.client.RendererNotice",
+      "com.oliver.botanikos.BotanikosClient"
+    ],
     "modmenu": ["com.oliver.botanikos.client.BotanikosModMenu"]
   },
   "suggests": {

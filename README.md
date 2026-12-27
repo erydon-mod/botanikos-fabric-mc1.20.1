@@ -1,4 +1,4 @@
-# ERYDON Botanikos 1.0.15
+# ERYDON Botanikos 1.0.16
 
 ![Animated Botanikos logo](docs/branding/botanikos-logo.gif)
 
@@ -107,7 +107,15 @@ Grass and lavender can contribute to insect sounds. Forest ambience also needs n
 
 Use Minecraft 1.20.1 with Java 17 or later, Fabric Loader 0.16.10 or later and Fabric API 0.92.11+1.20.1 or later for this Minecraft version. Put the Botanikos JAR in the profile’s `mods` folder. For multiplayer, install Botanikos on the server and each client.
 
-Clients running Sodium 0.5.x also need Indium for lavender and ornamental grass variations, lawn slopes, directional fronds, hedge joins and connected wisteria. Axiom, Iris and Mod Menu are optional.
+Plain Fabric uses Indigo from Fabric API. For Sodium 0.5.13, builds from this
+source include Indium 1.0.36 for Minecraft 1.20.1. Fabric Loader selects one
+compatible copy, even with multiple Collection mods. You can keep an existing
+working Indium installation. If your older build lacks the bridge, install
+[Indium 1.0.36](https://modrinth.com/mod/indium/version/nQHYSjxO) alongside
+Sodium on the client and restart. For plain Fabric, remove standalone Indium
+along with Sodium and its add-ons. Iris and shaders are optional.
+Axiom and Mod Menu are optional. Lawn slopes, hedge joins, wisteria and
+varied planting depend on the renderer.
 
 With Iris and a compatible Complementary shader, lavender, ornamental grasses, wisteria leaves and flowers, hedge leaves, topiary crowns and raised lawn blades use the shader's leaf lighting. Light can soften the edges while the cutout textures keep their original coverage.
 
