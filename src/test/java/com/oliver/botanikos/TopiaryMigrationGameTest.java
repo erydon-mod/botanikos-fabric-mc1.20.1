@@ -3,6 +3,7 @@ package com.oliver.botanikos;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import com.oliver.botanikos.options.PlantLayerChecks;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.block.Block;
@@ -66,6 +67,12 @@ public final class TopiaryMigrationGameTest {
                 test.assertTrue(actual == expected, pos + " expected " + expected + " but found " + actual);
             }
         }
+    }
+
+    @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE)
+    public void plantLayers(TestContext test) {
+        PlantLayerChecks.run(test, Botanikos.BOX_EDGING, Botanikos.YEW_HEDGE, Botanikos.MOWED_LAWN_LAYER);
+        test.complete();
     }
 
     @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE)
@@ -186,11 +193,19 @@ public final class TopiaryMigrationGameTest {
                 default -> OrnamentalGrass.REED;
             };
             player.setStackInHand(Hand.MAIN_HAND, new ItemStack(Botanikos.grass(other)));
-            test.assertFalse(planted.onUse(world, player, Hand.MAIN_HAND, hit).isAccepted(), other + " resized " + species);
+            // Collection primary action uses any non-matching item. Sneaking with the
+            // other plant must leave placement available rather than resize the target.
+            player.setSneaking(true);
+            test.assertFalse(planted.onUse(world, player, Hand.MAIN_HAND, hit).isAccepted(), "Blocked separate placement");
+            test.assertTrue(world.getBlockState(anchor) == planted, "Sneaking changed the original planting");
+            player.setSneaking(false);
+            test.assertTrue(planted.onUse(world, player, Hand.MAIN_HAND, hit).isAccepted()
+                && world.getBlockState(anchor) == planted.with(OrnamentalGrassBlock.SIZE, 3),
+                "Non-matching primary action lost the planting level for " + species);
 
             world.setBlockState(anchor.down(), Botanikos.MOWED_LAWN.getDefaultState(), Block.NOTIFY_ALL);
             player.setStackInHand(Hand.MAIN_HAND, new ItemStack(grass));
-            for (int next : new int[] {3, 1, 2}) {
+            for (int next : new int[] {1, 2, 3}) {
                 var current = world.getBlockState(anchor);
                 test.assertTrue(current.get(Properties.LAYERS) == 8, species + " did not follow raised ground");
                 var centre = Vec3d.ofCenter(anchor);

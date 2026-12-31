@@ -2,5 +2,6 @@
 build/
 run/
 run-dev/
+/logs/
 .idea/
 *.iml

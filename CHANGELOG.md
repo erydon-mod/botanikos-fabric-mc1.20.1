@@ -4,6 +4,45 @@
 
 - The [Axiom mowing brush](tools/axiom/README.md) can now mow a checkerboard with the grass leaning in four directions. Choose the square size and starting corner, or switch off **Four directions** for a two-direction pattern. Load the updated script in Axiom to use it with your existing Botanikos installation.
 
+# ERYDON Botanikos 1.0.20
+
+## Added
+
+- In Creative, aim at lavender, ornamental grass, topiary or a hedge and press J to set Layers in eighths of a block. Stacked crowns and hedges move together. The ground beneath them stays in place.
+
+# ERYDON Botanikos 1.0.19
+
+## Changed
+
+- Hedge and topiary icons fill more of each slot. A low box border and tall yew hedge are easier to tell apart. Lawn layers sit centrally, and Axiom uses the same icons as Creative.
+
+# ERYDON Botanikos 1.0.18
+
+## Changed
+
+- Press **J** in Creative to see plant and lawn settings in Cinzel on a Glacium marble panel with dark Portorium buttons. The Botanikos help screen uses the same style, even with Conquest enabled.
+
+# ERYDON Botanikos 1.0.17
+
+## Added
+
+- In Creative, point at a plant or lawn and press **J** to preview and apply changes to height, growth, mowing direction or lawn layers.
+
+## Changed
+
+- Right-click with an empty hand or a different item to resize plants, train wisteria or turn lawns. Shift with an empty hand steps back. Matching lawn layers still build up the ground.
+- The Debug Stick skips automatic ground levels, hedge joins and the size of any topiary supporting another crown.
+
+## Fixed
+
+- Botanikos keeps the shader pack's own foliage lighting when extra shader stages or an existing lighting helper would conflict.
+
+# ERYDON Botanikos 1.0.16
+
+## Fixed
+
+- The Minecraft 1.20.1 build includes Indium for Sodium 0.5.13 so lawns, hedges and connected planting render as intended. If no Fabric renderer is available, the Collection shows one message explaining how to restore the missing detail.
+
 # ERYDON Botanikos 1.0.15
 
 ## Added

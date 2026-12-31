@@ -1,11 +1,17 @@
 package com.oliver.botanikos;
 
+import com.oliver.botanikos.options.OptionPolicy;
+
 import java.util.List;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.HorizontalFacingBlock;
 import net.minecraft.client.item.TooltipContext;
+import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemPlacementContext;
+import net.minecraft.util.ActionResult;
+import net.minecraft.util.Hand;
+import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.item.ItemStack;
 import net.minecraft.state.StateManager;
 import net.minecraft.text.Text;
@@ -36,6 +42,21 @@ public class MowedLawnBlock extends HorizontalFacingBlock {
     @Override
     public BlockState getPlacementState(ItemPlacementContext context) {
         return getDefaultState().with(FACING, context.getHorizontalPlayerFacing());
+    }
+
+    @Override
+    public ActionResult onUse(BlockState state, net.minecraft.world.World world, BlockPos pos, PlayerEntity player,
+                              Hand hand, BlockHitResult hit) {
+        if (hand != Hand.MAIN_HAND || player.isSpectator()
+                || !OptionPolicy.primary(state, player.getStackInHand(hand), player.getOffHandStack(), player.shouldCancelInteraction())) {
+            return ActionResult.PASS;
+        }
+        if (!world.isClient && player.canModifyAt(world, pos)) {
+            var facing = state.get(FACING);
+            world.setBlockState(pos, state.with(FACING, player.shouldCancelInteraction()
+                ? facing.rotateYCounterclockwise() : facing.rotateYClockwise()), Block.NOTIFY_ALL);
+        }
+        return ActionResult.success(world.isClient);
     }
 
     @Override

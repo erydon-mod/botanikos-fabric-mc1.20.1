@@ -4,6 +4,8 @@ Oliver's Minecraft Mods Restricted License 1.0 covers the material described in 
 
 ## Cinzel
 
+The options UI includes the unmodified Cinzel Regular font, copyright 2020 The Cinzel Project Authors and copyright 2012 Natanael Gama. The [full SIL Open Font License and attribution](src/main/resources/META-INF/licenses/Cinzel-OFL-1.1.txt) accompany the font in this mod.
+
 The Parterre B emblem and Botanikos name plaque use rendered Cinzel SemiBold lettering. The images contain no font file. Copyright 2020 The Cinzel Project Authors ([Cinzel](https://github.com/NDISCOVER/Cinzel)). The font uses the [SIL Open Font License 1.1](LICENSES/OFL-1.1.txt).
 
 ## Gradle wrapper in the source repository
@@ -13,3 +15,10 @@ The Gradle 8.7 wrapper scripts and wrapper JAR retain the [Apache License 2.0 an
 ## Optional integrations
 
 Botanikos includes compatibility code for Axiom, Iris and Mod Menu. Players supply these mods and their shader packs separately. The Botanikos JAR contains no Axiom, LuaJ, Iris, Mod Menu or Complementary distribution.
+
+## Indium
+
+Fabric 1.20.1 builds include [Indium 1.0.36](https://modrinth.com/mod/indium/version/nQHYSjxO)
+by comp500 as an unmodified nested client mod. Its Apache License 2.0 and
+upstream notices remain inside the nested JAR. See the
+[Indium source](https://github.com/comp500/Indium).

@@ -20,8 +20,12 @@
     { "config": "botanikos.iris.mixins.json", "environment": "client" }
   ],
   "entrypoints": {
-    "main": ["com.oliver.botanikos.Botanikos"],
-    "client": ["com.oliver.botanikos.BotanikosClient"],
+    "main": ["com.oliver.botanikos.options.Options", "com.oliver.botanikos.Botanikos"],
+    "client": [
+      "com.oliver.botanikos.options.OptionsClient",
+      "com.oliver.botanikos.client.RendererNotice",
+      "com.oliver.botanikos.BotanikosClient"
+    ],
     "modmenu": ["com.oliver.botanikos.client.BotanikosModMenu"]
   },
   "suggests": {
