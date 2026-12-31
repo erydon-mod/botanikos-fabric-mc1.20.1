@@ -80,3 +80,15 @@ For requested builds on the owner’s PC, use the local Collection guide for pat
 3. For installs, confirm exactly one active copy. Verify the archive and any installed copy against the build’s SHA-256. Then remove this task’s staging files and duplicate JARs in `build/libs`. Keep dependencies and unrelated outputs.
 
 On Windows the archive is `%USERPROFILE%\Erydon Files\JARs\Botanikos` and the active folder is `%USERPROFILE%\curseforge\minecraft\Instances\1.20.1 v3\mods`. Reuse identical backups. Keep both files under distinct names if hashes differ. Stop before replacement if the backup cannot be verified. Report the installed version and archive location. Launch Minecraft only when requested.
+
+## Collection block options
+
+For every new or revised adjustable block, follow the existing Collection controls in this mod's `options` package. Check the owning block's established interactions first.
+
+- In Creative, aim and press **J** for the target's settings. Use the one shared, remappable Block options binding and show its actual bound key in the item tooltip. Register through `OptionsClient` and the local `OptionPolicy`. Keep each mod usable alone. Avoid a second key registration or a dependency on another Collection mod.
+- J on an adjustable Oikos light edits that fitting. **Shift + J** opens the Oikos switch designer. Oikos may also open the designer on plain J if there is no editable target. Give the target's owner first refusal, including when several mods are loaded.
+- Preserve normal right-click use with an empty hand or a non-matching item. Where a block grows, place a matching piece on a valid face to extend or thicken it. Shift + right-click with a block normally places separately. Respect existing exceptions such as multi-face panelling, and keep buckets, tools and off-hand actions available.
+- Debug Stick left-click selects a setting, right-click changes it and Shift reverses the cycle. Offer only valid, player-controlled choices. Derive connections, joins and other automatic properties from the world. Check placement, removal and Axiom bulk edits for connected blocks.
+- Use the live, rotatable model preview. Edit a draft only. Reset previews defaults, Cancel or Escape discards, and Apply sends the change. Resolve the owner of multi-block builds. Recheck Creative access, reach, loaded target, original state and valid choices on the server before updating the owner and affected neighbours. Preserve existing survival interactions.
+- Use `FamilyUi` and the mod's bundled Cinzel font throughout the options UI, including headings, values, buttons, tooltips and editable fields. Measure styled text. Match ERYDON's Glacium panel, Portorium controls, Nerium preview and owner branding. Keep keyboard focus, glyph fallback and readable compact layouts independent of resource packs.
+- Test key remapping, solo and combined routing, valid choices, cancel/reset/apply and stale edits. Check compact and large GUI scales with a font and widget override such as Conquest. Update player help and tests with any new option.

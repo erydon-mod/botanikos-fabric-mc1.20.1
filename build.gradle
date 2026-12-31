@@ -223,7 +223,7 @@ tasks.register('verifyTopiaryMigration', JavaExec) {
     }
     doLast {
         def cases = new XmlSlurper().parse(report.get().asFile).depthFirst().findAll { it.name() == 'testcase' }
-        def expected = ['migrateacrosschunks', 'ornamentalgrasses', 'selectwisteriaroot', 'slopehedge']
+        def expected = ['migrateacrosschunks', 'ornamentalgrasses', 'plantlayers', 'selectwisteriaroot', 'slopehedge']
         if (cases.collect { it.@name.text().tokenize('.').last() }.sort() != expected
                 || cases.any { it.failure.size() || it.error.size() || it.skipped.size() }) {
             throw new GradleException("Unexpected result in ${report.get().asFile}")

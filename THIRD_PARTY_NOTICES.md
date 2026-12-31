@@ -4,6 +4,8 @@ Oliver's Minecraft Mods Restricted License 1.0 covers the material described in 
 
 ## Cinzel
 
+The options UI includes the unmodified Cinzel Regular font, copyright 2020 The Cinzel Project Authors and copyright 2012 Natanael Gama. The [full SIL Open Font License and attribution](src/main/resources/META-INF/licenses/Cinzel-OFL-1.1.txt) accompany the font in this mod.
+
 The Parterre B emblem and Botanikos name plaque use rendered Cinzel SemiBold lettering. The images contain no font file. Copyright 2020 The Cinzel Project Authors ([Cinzel](https://github.com/NDISCOVER/Cinzel)). The font uses the [SIL Open Font License 1.1](LICENSES/OFL-1.1.txt).
 
 ## Gradle wrapper in the source repository

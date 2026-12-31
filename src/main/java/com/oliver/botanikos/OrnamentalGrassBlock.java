@@ -1,5 +1,7 @@
 package com.oliver.botanikos;
 
+import com.oliver.botanikos.options.OptionPolicy;
+
 import java.util.List;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
@@ -74,15 +76,18 @@ public final class OrnamentalGrassBlock extends Block {
     @Override
     public ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, Hand hand,
                               BlockHitResult hit) {
-        if (!player.getStackInHand(hand).isOf(asItem())) {
+        var stack = player.getStackInHand(hand);
+        if (hand != Hand.MAIN_HAND || player.isSpectator()
+                || !(stack.isOf(asItem()) ? !player.shouldCancelInteraction()
+                        : OptionPolicy.primary(state, stack, player.getOffHandStack(), player.shouldCancelInteraction()))) {
             return ActionResult.PASS;
         }
         if (!world.isClient && player.canModifyAt(world, pos)) {
-            int next = state.get(SIZE) % 3 + 1;
-            float room = world.getTopY() - pos.getY() - verticalOffset(state);
-            if (grass.height(next) > room) next = 1;
-            if (grass.height(next) <= room) {
-                world.setBlockState(pos, state.with(SIZE, next), Block.NOTIFY_ALL);
+            var choices = OptionPolicy.choices(world, pos, state, SIZE);
+            if (!choices.isEmpty()) {
+                int step = player.shouldCancelInteraction() ? -1 : 1;
+                int next = Math.floorMod(choices.indexOf(state) + step, choices.size());
+                world.setBlockState(pos, choices.get(next), Block.NOTIFY_ALL);
             }
         }
         return ActionResult.success(world.isClient);
